@@ -1,0 +1,104 @@
+{
+  "question": "Using data/orders.csv, find all of Priya's orders and add up the amounts with the calculator. Then check whether https://api.open-meteo.com/v1/forecast?latitude=17.4&longitude=78.5&current_weather=true returns status 200.",
+  "status": "step_limit",
+  "answer": "Stopped after 6 steps without a final answer.",
+  "trace": [
+    {
+      "step": 1,
+      "tool": "csv_lookup",
+      "input": {
+        "file": "orders.csv",
+        "value": "Priya",
+        "column": "customer"
+      },
+      "error": "file must be inside data/",
+      "ms": 1
+    },
+    {
+      "step": 1,
+      "tool": "http_get",
+      "input": {
+        "url": "https://api.open-meteo.com/v1/forecast?latitude=17.4&longitude=78.5&current_weather=true"
+      },
+      "output": "status 200\n{\"latitude\":17.398945,\"longitude\":78.457085,\"generationtime_ms\":0.1341104507446289,\"utc_offset_seconds\":0,\"timezone\":\"GMT\",\"timezone_abbreviation\":\"GMT\",\"elevation\":498.0,\"current_weather_units\":{\"time\":\"iso8601\",\"interval\":\"seconds\",\"temperature\":\"°C\",\"windspeed\":\"km/h\",\"winddirection\":\"°\",\"is_day\":\"\",\"weathercode\":\"wmo code\"},\"current_weather\":{\"time\":\"2026-12-20T23:45\",\"interval\":900,\"temperature\":19.7,\"windspeed\":4.7,\"winddirection\":72,\"is_day\":0,\"weathercode\":3}}",
+      "ms": 659
+    },
+    {
+      "step": 2,
+      "tool": "csv_lookup",
+      "input": {
+        "value": "Priya",
+        "column": "customer",
+        "file": "data/orders.csv"
+      },
+      "error": "file must be inside data/",
+      "ms": 0
+    },
+    {
+      "step": 3,
+      "tool": "csv_lookup",
+      "input": {
+        "file": "/data/orders.csv",
+        "value": "Priya",
+        "column": "customer"
+      },
+      "error": "file must be inside data/",
+      "ms": 0
+    },
+    {
+      "step": 4,
+      "tool": "csv_lookup",
+      "input": {
+        "file": "./data/orders.csv",
+        "column": "customer",
+        "value": "Priya"
+      },
+      "error": "file must be inside data/",
+      "ms": 0
+    },
+    {
+      "step": 5,
+      "tool": "csv_lookup",
+      "input": {
+        "file": "data",
+        "column": "customer",
+        "value": "Priya"
+      },
+      "error": "file must be inside data/",
+      "ms": 0
+    },
+    {
+      "step": 5,
+      "tool": "csv_lookup",
+      "input": {
+        "file": "orders",
+        "column": "customer",
+        "value": "Priya"
+      },
+      "error": "file must be inside data/",
+      "ms": 0
+    },
+    {
+      "step": 6,
+      "tool": "csv_lookup",
+      "input": {
+        "file": "/app/data/orders.csv",
+        "column": "customer",
+        "value": "Priya"
+      },
+      "error": "file must be inside data/",
+      "ms": 0
+    },
+    {
+      "step": 6,
+      "tool": "csv_lookup",
+      "input": {
+        "value": "Priya",
+        "column": "customer",
+        "file": "/workspace/data/orders.csv"
+      },
+      "error": "file must be inside data/",
+      "ms": 0
+    }
+  ]
+}
